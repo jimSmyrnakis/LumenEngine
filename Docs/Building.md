@@ -8,7 +8,7 @@ Run `cmake --preset debug`, `cmake --build --preset debug`, then `ctest --preset
 
 The first configure downloads source archives for GLM 1.0.1, nlohmann/json 3.11.3, and Lua 5.4.8. SHA-256 checksums are required in CMake/Dependencies.cmake. For offline builds set `-DLUMEN_DEPENDENCY_CACHE=/absolute/path/to/archives`. A missing cached file falls back to its pinned URL. Source trees and build products stay in Build, never in another local project.
 
-The Windows CI job uses Visual Studio 2022's multi-configuration generator; pass `--config Debug` to build and `-C Debug` to CTest. The workflow also builds Debug and Release on Ubuntu 24.04 and macOS 14, with a separate Linux sanitizer job. Configured workflows do not prove platform support until they pass.
+The Windows CI job uses Visual Studio 2022's multi-configuration generator; pass `--config Debug` to build and `-C Debug` to CTest. The workflow also builds Debug and Release on Ubuntu 24.04 and macOS 15, with a separate Linux sanitizer job. Configured workflows do not prove platform support until they pass.
 
 ## Workspace-local portable Windows toolchain
 
