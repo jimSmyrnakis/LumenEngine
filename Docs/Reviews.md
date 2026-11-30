@@ -47,3 +47,9 @@ The macos-15 build reached compilation and exposed unavailable floating-point `s
 Added black-box regression checks for decimal, exponent, and integer timesteps and rejection of NaN, infinity, overflow, booleans, strings, arrays, trailing garbage, whitespace, comma decimals, hex floats, negative values, and zero. Reviewed the source/test diff and verified formatting and whitespace checks. Local Debug and Release CTest both passed all three suites (57 unit/regression cases plus FeatureLab and expanded protocol/export tests); totals were 16.58 s and 11.19 s while builds ran concurrently.
 
 The workflow also updates checkout to the immutable v7.0.1 commit `3d3c42e5aac5ba805825da76410c181273ba90b1`, resolved from upstream, and disables persisted checkout credentials. This removes the deprecated Node 20 action dependency. macOS compiler/test confirmation remains pending the next CI run. The previous run passed all Windows/MSVC, Ubuntu/GCC, and Linux sanitizer jobs.
+
+## Final cross-platform confirmation
+
+[CI run 46413451573](https://github.com/jimSmyrnakis/LumenEngine/actions/runs/46413451573) completed successfully for source commit `af9a06f7fef0d89694fc50b4a6f7178cccc8761e`. All seven jobs passed: Windows/MSVC Debug and Release, macOS 15/Apple Clang Debug and Release, Ubuntu 24.04/GCC Debug and Release, and Linux ASan/UBSan. Each job ran the unit/regression suite (57 cases), FeatureLab, and protocol/export/relocation tests, including the new command-line parsing regressions.
+
+The final documentation-only change records those observed results and updates Status.md. Reviewed its diff and whitespace checks; no executable source or test configuration changed, so the verified source commit remains authoritative. The example export in Exports/FeatureLab uses the updated Release runtime. These checks establish the current headless milestone, not the unimplemented 3D renderer, visual editor, physics, or audio backends.
