@@ -86,6 +86,17 @@ def main():
         assert not list(relocated.glob("*Editor*"))
         invalid = subprocess.run([str(runtime), "--frames", "0"], capture_output=True, text=True, timeout=5)
         assert invalid.returncode != 0
+        for value in ["0.125", "1.25e-1", "1"]:
+            parsed = subprocess.run([str(runtime), "--project", str(assets), "--frames", "1", "--dt", value],
+                                    capture_output=True, text=True, timeout=5)
+            assert parsed.returncode == 0, parsed.stderr
+            scene = json.loads(parsed.stdout)["scene"]
+            assert scene["Entities"][0]["Data"]["Components"]["Transform"]["Translation"][0] == float(value)
+        for value in ["nan", "inf", "1e999", "true", "\"0.1\"", "[0.1]", "0.1junk", " 0.1", "0.1 ", "0,1", "0x1p-1", "-1", "0"]:
+            invalid = subprocess.run([str(runtime), "--project", str(assets), "--frames", "1", "--dt", value],
+                                     capture_output=True, text=True, timeout=5)
+            assert invalid.returncode != 0, value
+            assert json.loads(invalid.stderr)["ok"] is False
     print("PASS protocol discovery, scene authoring, simulation isolation, errors, export, relocation, and runtime isolation")
 
 

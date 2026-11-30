@@ -39,3 +39,11 @@ The first pushed commit passed Ubuntu 24.04 Debug/Release and Linux ASan/UBSan. 
 ## CI runner correction
 
 Reviewed change: only the macOS runner label and corresponding documentation, with no source behavior changes. GitHub annotation: `The configuration 'macos-14-arm64-us-default' is not supported`. [Upstream retirement notice](https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/) identifies macos-15 as a supported replacement. Validation: inspect the exact workflow diff, run whitespace checks, then verify the corrected job in CI. The installed Release runtime also passed a FeatureLab smoke run with dependency notices present beside the executable.
+
+## Apple libc++ command-line parsing correction
+
+The macos-15 build reached compilation and exposed unavailable floating-point `std::from_chars` in Xcode 16.4's libc++. Runtime timestep parsing now uses the existing locale-independent JSON number parser, explicitly rejects nonnumeric values and whitespace, and retains the finite (0, 1] range check. Integer frame-count parsing still uses `from_chars`.
+
+Added black-box regression checks for decimal, exponent, and integer timesteps and rejection of NaN, infinity, overflow, booleans, strings, arrays, trailing garbage, whitespace, comma decimals, hex floats, negative values, and zero. Reviewed the source/test diff and verified formatting and whitespace checks. Local Debug and Release CTest both passed all three suites (57 unit/regression cases plus FeatureLab and expanded protocol/export tests); totals were 16.58 s and 11.19 s while builds ran concurrently.
+
+The workflow also updates checkout to the immutable v7.0.1 commit `3d3c42e5aac5ba805825da76410c181273ba90b1`, resolved from upstream, and disables persisted checkout credentials. This removes the deprecated Node 20 action dependency. macOS compiler/test confirmation remains pending the next CI run. The previous run passed all Windows/MSVC, Ubuntu/GCC, and Linux sanitizer jobs.

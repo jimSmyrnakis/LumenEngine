@@ -32,9 +32,14 @@ int LumenMain(int argc, char** argv)
 			}
 			else if (argument == "--dt")
 			{
-				const auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), delta);
-				if (error != std::errc {} || end != value.data() + value.size())
+				// Apple's libc++ does not provide floating-point from_chars on all supported toolchains.
+				// Reuse the locale-independent JSON number grammar and require a complete numeric value.
+				if (value.find_first_of(" \t\r\n") != std::string::npos)
 					throw std::invalid_argument("Invalid timestep");
+				const auto number = Lumen::ParseJson(value);
+				if (!number.is_number())
+					throw std::invalid_argument("Invalid timestep");
+				delta = number.get<double>();
 			}
 			else
 				throw std::invalid_argument("Unknown argument: " + argument);
