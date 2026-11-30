@@ -1,0 +1,5 @@
+{
+  "Components": ["Transform", "Camera", "Mesh", "Light", "RigidBody", "Script", "Audio"],
+  "ScriptFunctions": ["create", "destroy", "exists", "get", "set", "spawn", "entities"],
+  "Scope": "Schema, persistence, component API, prefab spawning, Lua lifecycle. Rendering, physics simulation, and audio playback are not implemented."
+}

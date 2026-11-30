@@ -1,0 +1,7 @@
+/Build/
+/.tools/
+/Exports/
+/.cache/
+*.user
+*.suo
+.DS_Store

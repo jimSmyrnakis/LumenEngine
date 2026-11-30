@@ -1,0 +1,13 @@
+BasedOnStyle: Microsoft
+UseTab: Always
+IndentWidth: 4
+TabWidth: 4
+ColumnLimit: 120
+NamespaceIndentation: All
+BreakBeforeBraces: Allman
+AllowShortFunctionsOnASingleLine: Inline
+SortIncludes: CaseSensitive
+PointerAlignment: Left
+AccessModifierOffset: -4
+SpaceBeforeCpp11BracedList: true
+SpacesInContainerLiterals: true

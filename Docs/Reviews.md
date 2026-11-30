@@ -1,0 +1,37 @@
+# Review and verification record
+
+## 2026-11-30 — initial headless foundation
+
+Scope: C++20 static engine, typed scene/component data, JSON persistence, Lua lifecycle/API, command editor, finite headless runtime, export, FeatureLab, development skills, and CI configuration. Graphics, a visual editor, physics simulation, and audio playback are explicitly outside the implemented milestone; see Status.md.
+
+Pre-commit self-review covered the complete authored source and build configuration, with focused diff review of ownership/lifetimes, serialization, file boundaries, scripting, export, and tests. No independent reviewer or additional agent was used.
+
+Findings fixed before commit:
+
+- Replaced deprecated filesystem UTF-8 conversion with C++20 char8_t paths; added Windows wide-character application entry points and Unicode-path integration coverage.
+- Preserved the next entity ID in scene files, prevented external ID imports from resurrecting stale IDs, and bounded exhaustion.
+- Protected Lua callback lookup and invocation together; raw global lookup avoids unprotected metatable execution. Added regression coverage for global metatables and top-level self-destruction.
+- Compiled Lua as C++ to unwind binding resources safely; tested instruction/memory failures, stale IDs, malformed/cyclic component tables, and runtime fault state.
+- Fixed exact fixed-step boundary rounding and asserted exact catch-up counts.
+- Added strict numeric type/range checks after a regression demonstrated JSON boolean-to-float coercion. Applied numeric validation to simulation dt.
+- Bounded incoming protocol lines and serialized files. An oversized save preserves the previous file and releases its lock.
+- Rejected portable-path hazards, reserved Windows device names, existing export destinations, and exports nested in the source assets.
+- Used executable-relative game discovery instead of argv[0], and tested relocated exports with compiler DLL directories removed from PATH.
+- Formatted authored C++ with the repository configuration and removed whitespace errors from dependency notices without changing license text.
+
+Local verification: Windows x64, LLVM-MinGW 20261117 / Clang 23.1.6, CMake 4.5.1, Ninja, Python 3.15.0. All tools/dependencies reside in this workspace; other local projects were not inspected.
+
+| Check | Result |
+| --- | --- |
+| Debug build, warnings as errors | Passed |
+| Debug unit/regression cases | 57/57 passed |
+| Debug FeatureLab, 120 frames | Passed |
+| Debug protocol/export/relocation | Passed |
+| Release build, warnings as errors | Passed |
+| Release unit/regression cases | 57/57 passed |
+| Release FeatureLab and protocol/export/relocation | Passed |
+| clang-format dry run with warnings as errors | Passed |
+
+Debug CTest total: 4.01 s. Release CTest total: 2.24 s. Logs are generated in Build/Debug/Testing/Temporary and Build/Release/Testing/Temporary. The pinned GLM dependency emits upstream CMake minimum-version deprecation notices with CMake 4.5; authored C++ compiles without warnings.
+
+CI verification is pending the first push. Configured jobs cover Windows/MSVC, Ubuntu 24.04/GCC, macOS/Clang, and Linux ASan/UBSan. GPU tests and real platform deployment tests have not run because graphics/platform deployment backends are not implemented. The supplied Hazel documentation endpoint timed out; naming conventions were checked against the supplied public Hazel source, and local formatting rules are recorded explicitly.
